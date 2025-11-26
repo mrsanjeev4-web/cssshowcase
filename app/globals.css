@@ -1,15 +1,13 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-outfit);
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +20,250 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Custom Utilities */
+.glass-panel {
+  @apply bg-white/10 backdrop-blur-lg border border-white/20 shadow-xl;
+}
+
+.neumorphic {
+  @apply bg-[#e0e5ec] shadow-[9px_9px_16px_rgb(163,177,198),-9px_-9px_16px_rgba(255,255,255,0.5)];
+}
+
+.neumorphic-dark {
+  @apply bg-[#1a1a1a] shadow-[5px_5px_10px_#0d0d0d,-5px_-5px_10px_#272727];
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.translate-z-12 {
+  transform: translateZ(50px);
+}
+
+.rotate-y-12 {
+  transform: rotateY(12deg);
+}
+
+.rotate-x-12 {
+  transform: rotateX(12deg);
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
+
+.animate-typing {
+  animation: 
+    typing 3.5s steps(40, end),
+    blink .75s step-end infinite;
+}
+
+@keyframes wave {
+  0% { transform: translateX(0) translateY(60%) rotate(0deg); }
+  50% { transform: translateX(-25%) translateY(55%) rotate(180deg); }
+  100% { transform: translateX(-50%) translateY(60%) rotate(360deg); }
+}
+
+.animate-wave {
+  animation: wave 10s infinite linear;
+}
+
+.clip-circle-0 {
+  clip-path: circle(0% at 50% 50%);
+}
+
+.clip-circle-full {
+  clip-path: circle(150% at 50% 50%);
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.clip-path-circle {
+  clip-path: circle(20% at 50% 50%);
+}
+
+.clip-path-slant {
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+}
+
+.clip-path-inset {
+  clip-path: inset(20% 20% 20% 20%);
+}
+
+.group:hover .clip-path-full {
+  clip-path: circle(150% at 50% 50%);
+}
+
+.group:hover .clip-path-full.clip-path-slant {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.group:hover .clip-path-full.clip-path-inset {
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+@keyframes gradient-xy {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-xy {
+  animation: gradient-xy 3s ease infinite;
+}
+
+.waves {
+  width: 100%;
+  height: 100px;
+  min-height: 100px;
+  max-height: 150px;
+}
+
+.parallax > use {
+  animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+}
+.parallax > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+.parallax > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+}
+.parallax > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+}
+.parallax > use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 20s;
+}
+@keyframes move-forever {
+  0% {
+   transform: translate3d(-90px,0,0);
+  }
+  100% { 
+    transform: translate3d(85px,0,0);
+  }
+}
+
+@keyframes indeterminate {
+  0% { transform: translateX(-100%) scaleX(0.2); }
+  50% { transform: translateX(0%) scaleX(0.5); }
+  100% { transform: translateX(100%) scaleX(0.2); }
+}
+
+@keyframes glitch-1 {
+  0% { transform: translate(0); clip-path: inset(0 0 0 0); opacity: 1; }
+  20% { transform: translate(-2px, 2px); clip-path: inset(20% 0 30% 0); opacity: 1; }
+  40% { transform: translate(-2px, -2px); clip-path: inset(40% 0 10% 0); opacity: 1; }
+  60% { transform: translate(2px, 2px); clip-path: inset(80% 0 5% 0); opacity: 1; }
+  80% { transform: translate(2px, -2px); clip-path: inset(10% 0 60% 0); opacity: 1; }
+  100% { transform: translate(0); clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+@keyframes glitch-2 {
+  0% { transform: translate(0); clip-path: inset(0 0 0 0); opacity: 1; }
+  20% { transform: translate(2px, -2px); clip-path: inset(30% 0 20% 0); opacity: 1; }
+  40% { transform: translate(2px, 2px); clip-path: inset(10% 0 40% 0); opacity: 1; }
+  60% { transform: translate(-2px, -2px); clip-path: inset(5% 0 80% 0); opacity: 1; }
+  80% { transform: translate(-2px, 2px); clip-path: inset(60% 0 10% 0); opacity: 1; }
+  100% { transform: translate(0); clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+.animate-glitch-1 {
+  animation: glitch-1 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+
+.animate-glitch-2 {
+  animation: glitch-2 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+@keyframes morph {
+  0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+.animate-morph {
+  animation: morph 8s ease-in-out infinite;
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out;
 }
